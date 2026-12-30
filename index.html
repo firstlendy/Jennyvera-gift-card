@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A little birthday magic</title>
+<meta name="claude:search" content="An interactive birthday e-gift told in six chapters: an opening greeting, a video letter, boutique doors that open, three gifts to choose from, a voucher image to share, and a closing love letter. A theme menu changes the whole page between a lantern sunset, a midnight sky, and pink blossoms. Orchestral score.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#070d28">
+<link rel="icon" href="assets/img/heart.webp">
+<link rel="preload" href="assets/fonts/cg.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script>{let t;try{t=localStorage.getItem('bday-look')}catch{}document.documentElement.dataset.look=GIFT.themes.some(x=>x.id===t)?t:GIFT.theme}</script>
+</head>
+<body>
+<div id="sky" aria-hidden="true"><canvas></canvas><img class="br" alt=""><img class="br" alt=""></div>
+<div id="flash" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="pv" hidden><select id="jump" aria-label="Preview: jump to a chapter"></select><button id="reset">Reset</button></div>
+<div id="look"><button class="lookb" id="lookb" aria-haspopup="menu" aria-expanded="false" aria-controls="looks"><span class="dot"></span><span>Theme</span></button><div id="looks" role="menu" aria-label="Choose a theme" hidden></div></div>
+<button id="music" class="ghost" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8v4h3l4 3.500v-11L6 8z"/><path class="wv" d="M13 7.500q2 2.500 0 5M15.500 5q4 5 0 10"/><path class="x" d="M13.500 8l4 4M17.500 8l-4 4"/></svg><span>Music on</span></button>
+
+<main>
+<section class="scene" id="opening" hidden>
+  <div class="mid"><div class="moon"><img data-t="moon" alt="" width="640" height="640"></div>
+  <h1 tabindex="-1">Psst… <span data-n>Jennyvera</span>! 🤫</h1>
+  <p>Someone has prepared a little birthday magic, just for you.</p>
+  <p><em>Are you ready for your surprise?</em></p>
+  <div class="btns"><button id="yes">Yes, I’m ready! ✨</button><button id="notyet" class="ghost">Not yet 🤭</button></div></div>
+  <footer>✧ Made with love, especially for you ✧</footer>
+</section>
+
+<section class="scene" id="surprise" hidden>
+  <div class="mid"><div class="cake pop"><img data-t="cake" alt="A three-tier birthday cake with lit candles, gold garlands and pink roses" width="1000" height="750"><span id="flames"></span></div>
+  <h1 tabindex="-1">Happy Birthday, <span data-n>Jennyvera</span>! ❤️</h1>
+  <p>May your day sparkle as beautifully as you make my world shine.</p>
+  <p><em>And this is only the beginning of your little surprise… ✨</em></p>
+  <div class="btns"><button data-go="letter">There’s more? 💌</button></div></div>
+  <footer>✧ Made with love, especially for you ✧</footer>
+</section>
+
+<section class="scene" id="letter" hidden>
+  <div class="mid"><div class="env" id="env" aria-hidden="true"><div class="bk"></div><div class="fl"></div><div class="lt">for you ♡</div><div class="ft"></div><div class="fs"></div><div class="sl" id="ini">J</div></div>
+  <h1 tabindex="-1">Before the surprises…</h1>
+  <p>There are a few things my heart wants to tell you.</p>
+  <p><em>A little letter, <span id="made">written</span> just for you.</em></p>
+  <div class="btns"><button id="openletter">Open My Letter ❤️</button></div></div>
+  <footer>✧ Made with love, especially for you ✧</footer>
+</section>
+
+<section class="scene" id="film" hidden>
+  <div class="mid" style="max-width:860px"><p class="ch">CHAPTER TWO · 02 / 06</p><p class="kick">✧ Words Just for You ✧</p>
+  <h1 tabindex="-1">A Letter From My Heart</h1>
+  <div class="film"><div class="scr"><video id="vid" playsinline preload="metadata" aria-label="A birthday video message"></video><button id="play">Play my message ♡</button><p class="nov" id="nov" hidden></p></div></div>
+  <div class="btns"><button id="filmnext" class="ghost" data-go="boutique">Continue ♡</button></div></div>
+  <footer>✧ Made with love, especially for you ✧</footer>
+</section>
+
+<section class="scene" id="boutique" hidden>
+  <div class="mid say"><p class="ch">CHAPTER THREE · 03 / 06</p><p class="kick">✧ A Collection Curated With Love ✧</p>
+  <h1 tabindex="-1">Welcome to Your Gift Boutique</h1></div>
+  <div class="shop" id="shop" aria-hidden="true"><div class="in"></div><div class="drs"><div class="lf"><img data-t="leaf" alt=""></div><div class="lf"><img data-t="leaf" alt=""></div></div><img data-t="frame" alt=""></div>
+  <div class="say"><p style="margin-top:4px">My dearest <span data-n>Jennyvera</span>,</p><p style="margin-top:4px">Behind these doors awaits a collection of little surprises, chosen with you in mind.</p>
+  <p><em>Follow your heart, and pick the one that makes you smile. ❤️</em></p>
+  <div class="btns"><button id="enter">Enter the Boutique ✨</button></div></div>
+  <footer class="say">✧ Made with love, especially for you ✧</footer>
+</section>
+
+<section class="scene inter" id="i-doors" hidden><div><p class="kick">✧ The Doors Are Open ✧</p><h1 tabindex="-1">Your Gift Collection</h1><p>Every little surprise was chosen just for you.</p><p><em>Now, let the birthday wishes begin.</em></p></div></section>
+
+<section class="scene" id="gallery" hidden>
+  <div><p class="ch">CHAPTER FOUR · 04 / 06</p><p class="kick">✧ Explore Your Birthday Wishes ✧</p>
+  <h1 tabindex="-1">Your Gift Collection</h1><p>Three little surprises, chosen with love.</p><p><em>Pick the one that makes your heart smile. ❤️</em></p></div>
+  <div class="cards" id="cards"></div>
+  <div class="said" id="said" role="status"></div>
+  <div class="btns" id="contw" hidden style="margin-top:8px"><button id="cont">Continue With My Wish 💌</button></div>
+  <div class="fate"><h2>✧ Can’t Decide, My Love? ✧</h2><p>Sometimes, the best surprises are the ones we don’t see coming.</p><p><em>Let a little birthday magic decide for you.</em></p>
+    <div class="mini" id="mini" hidden aria-hidden="true"></div>
+    <div id="fres" role="status"></div>
+    <div class="btns"><button id="fate">Let Fate Decide ✨</button><button id="accept" hidden>This Is My Wish ❤️</button><button id="again" class="ghost" hidden>One More Little Miracle ✨</button></div></div>
+  <footer>✧ Made with love, especially for you ✧</footer>
+</section>
+
+<section class="scene inter" id="i-wish" hidden><div><p class="kick">✧ Your Birthday Wish Awaits ✧</p><h1 tabindex="-1">A Wish Chosen With Love</h1><p>One little wish, one beautiful surprise.</p><p><em>Now, let’s make it official. ❤️</em></p></div></section>
+
+<section class="scene" id="wish" hidden>
+  <div class="mid" id="ask"><p class="ch">CHAPTER FIVE · 05 / 06</p><p class="kick">✧ Your Wish, My Mission ✧</p>
+    <h1 tabindex="-1">Make Your Birthday Wish</h1><p>My dearest <span data-n>Jennyvera</span>,</p><p style="margin-top:4px">You’ve followed your heart and found your little surprise.</p><p><em>Are you ready to make it yours forever? ❤️</em></p>
+    <div class="pick" id="pick"><img class="ph" id="pimg" alt=""><div class="bd"><h2 id="pname"></h2><p id="ptext"></p><p id="pterms" class="terms"></p><small>♡ Waiting for your final yes ♡</small></div></div>
+    <div class="btns"><button id="submit">Submit My Birthday Wish 💌</button><button id="change" class="ghost">Change My Wish ♡</button></div>
+    <p class="note" id="snote" role="status">Your choice becomes final after submission.</p></div>
+  <div class="mid" id="sealed" hidden><p class="ch">CHAPTER FIVE · 05 / 06</p>
+    <h1 tabindex="-1">Your Birthday Wish Is Sealed! ❤️</h1><p><em>A beautiful choice, my love. Your wish is now sealed, and your special birthday voucher is ready.</em></p>
+    <img id="vimg" alt="" width="1200" height="1600">
+    <p id="ready">Your birthday wish is ready to share! 💌</p>
+    <div class="btns"><button id="share">Share My Birthday Voucher 💌</button><button id="dl" class="ghost">Download Voucher PNG</button></div>
+    <p class="note" id="shnote" role="status"></p>
+    <div class="btns" style="margin-top:14px"><button id="tofin" class="ghost">Continue to the Grand Finale ♡</button></div></div>
+  <footer>✧ Made with love, especially for you ✧</footer>
+</section>
+
+<section class="scene inter" id="i-finale" hidden><div><p class="kick">✧ One More Little Surprise ✧</p><h1 tabindex="-1">The Best Gift Is Having You</h1><p><em>Because the most beautiful part of this birthday has always been you. ❤️</em></p></div></section>
+
+<section class="scene" id="finale" hidden>
+  <div class="mid"><div class="moon"><img data-t="moon" alt="" width="640" height="640"></div><p class="ch">CHAPTER SIX · 06 / 06</p><p class="kick">✧ One Last Little Surprise ✧</p>
+  <h1 tabindex="-1">The Best Gift Is Having You</h1><p>My dearest <span data-n>Jennyvera</span>,</p><p style="margin-top:4px">Before our little birthday magic comes to an end, there’s one last thing I want you to know.</p>
+  <div class="btns"><button data-go="china">One Last Surprise ♡</button></div></div>
+  <footer>✧ Made with love, especially for you ✧</footer>
+</section>
+
+<section class="scene" id="china" hidden>
+  <div class="mid" style="max-width:860px"><div class="vista"><img data-t="china" alt="The Great Wall winding over misty mountains toward a golden horizon under the stars" width="1600" height="890"></div>
+  <p class="kick">✧ OUR NEXT ADVENTURE ✧</p><h1 tabindex="-1">From China, With Love</h1>
+  <p>There are still so many places I want to see with you, so many streets to wander, and so many memories waiting to become ours.</p><p><em>And our China adventure is just one more beautiful chapter of our story.</em></p><p id="flightline" hidden>And your birthday flight will take us somewhere new after that.</p>
+  <div class="btns"><button data-go="always">There’s Something More ❤️</button></div></div>
+  <footer>✧ Made with love, especially for you ✧</footer>
+</section>
+
+<section class="scene" id="always" hidden>
+  <div class="mid"><div class="heart"><img src="assets/img/heart.webp" alt="" width="720" height="720"></div><p class="kick">✧ MY FINAL BIRTHDAY WISH ✧</p>
+  <h1 tabindex="-1">Happy Birthday, My <span data-n>Jennyvera</span></h1><p>Of all the surprises I could give you, none could ever compare to the happiness of having you in my life.</p><p>Wherever life takes us, I hope we keep finding new reasons to laugh, dream, and fall in love with each other.</p>
+  <div class="always">I love you. Always. ♡</div>
+  <div class="btns"><button id="relive" class="ghost">Relive the Magic ✨</button></div></div>
+  <footer>✧ Made with love, especially for you ✧</footer>
+</section>
+</main>
+<script src="music.js"></script>
+<script src="voucher.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
